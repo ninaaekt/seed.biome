@@ -3,6 +3,9 @@ Kraken2 code
 cp -r /data/Classes/2026/PBC450/phyloseq .
 
 #run the metagenomics nextflow pipeline on the 16S data
+#This code creates an html file that compares our data to the ncbi_16s_18s database using kraken2 to rapidly match sequences. 
+#The min_len and max_len come from the recommendations for this specific kit.
+#Then code out_dir names the output file
 screen -L nextflow run epi2me-labs/wf-16s \
        --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
        --classifier kraken2  \
@@ -15,6 +18,7 @@ screen -L nextflow run epi2me-labs/wf-16s \
        --include_read_assignments
 
 #run the metagenomics nextflow pipeline on the ITS1 data
+#This code does the same thing but for the ITS1 data, with difference min_len and max_len values as directed by the protocol for the kit
 screen -L nextflow run epi2me-labs/wf-16s \
        --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
        --classifier kraken2  \
@@ -33,6 +37,7 @@ Minimap code
 cp -r /data/Classes/2026/PBC450/phyloseq .
 
 #run the metagenomics nextflow pipeline on the 16S data
+#This code is similar to the above, except it uses minimap2 instead of kraken2. Additionally, we changed the out_dir command to include "minimap" so that it would not save over our previous file
 screen -L nextflow run epi2me-labs/wf-16s \
        --fastq /data/Classes/2026/PBC450/bluegrass_microbe_jam1/20261113_1006_MD-105906_FBG32207_e6ac6ef3/fastq_pass/ \
        --classifier minimap2 \
